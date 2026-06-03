@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Circle – Meaningful Connections Start Here</title>
+<meta name="description" content="Meet like-minded people, join social groups, explore new experiences, and create genuine friendships in a safe and welcoming community.">
+<meta name="keywords" content="friendship, community, social groups, connections, meetups, activities">
+<meta property="og:title" content="Find Your Circle – Meaningful Connections Start Here">
+<meta property="og:description" content="A safe, welcoming community to meet genuine people and build real friendships.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23c084fc'/><text y='.9em' font-size='60' x='18'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #c084fc;
+    --lavender-light: #e9d5ff;
+    --lavender-pale: #f5f0ff;
+    --pink: #f9a8d4;
+    --pink-light: #fce7f3;
+    --pink-pale: #fff5fb;
+    --purple: #a855f7;
+    --purple-deep: #7c3aed;
+    --rose: #fb7185;
+    --white: #ffffff;
+    --text-dark: #1e0a3c;
+    --text-mid: #4a1d6e;
+    --text-soft: #7c4d9e;
+    --text-muted: #b28ecb;
+    --glass-bg: rgba(255,255,255,0.55);
+    --glass-border: rgba(192,132,252,0.25);
+    --shadow-soft: 0 8px 40px rgba(168,85,247,0.12);
+    --shadow-card: 0 4px 24px rgba(168,85,247,0.10);
+    --radius-lg: 24px;
+    --radius-xl: 36px;
+    --transition: 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fdf6ff;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ───────────── SCROLLBAR ───────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--lavender-pale); }
+  ::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 99px; }
+
+  /* ───────────── NAV ───────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(253,246,255,0.8);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(192,132,252,0.15);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(168,85,247,0.10); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 700;
+    color: var(--purple-deep); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--lavender), var(--pink));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; box-shadow: 0 4px 14px rgba(192,132,252,0.4);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--rose));
+    color: #fff; border: none; padding: 11px 26px;
+    border-radius: 99px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.01em;
+    box-shadow: 0 4px 18px rgba(168,85,247,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(168,85,247,0.45); }
+
+  /* ───────────── HERO ───────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(233,213,255,0.7) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 85% 80%, rgba(249,168,212,0.45) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 40% at 10% 70%, rgba(192,132,252,0.25) 0%, transparent 65%),
+                #fdf6ff;
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(60px);
+    opacity: 0.5; pointer-events: none; z-index: 0;
+    animation: blobFloat linear infinite;
+  }
+  .blob-1 { width: 500px; height: 500px; background: radial-gradient(circle, #e9d5ff, #f9a8d4); top: -100px; left: -150px; animation-duration: 20s; }
+  .blob-2 { width: 350px; height: 350px; background: radial-gradient(circle, #c084fc, #fb7185); top: 60%; right: -80px; animation-duration: 25s; animation-delay: -8s; }
+  .blob-3 { width: 280px; height: 280px; background: radial-gradient(circle, #f9a8d4, #e9d5ff); bottom: -60px; left: 30%; animation-duration: 18s; animation-delay: -4s; }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-40px) scale(1.05); }
+  }
+
+  /* Particles */
+  .particles { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--lavender); opacity: 0.35;
+    animation: particleDrift linear infinite;
+  }
+  @keyframes particleDrift {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.35; }
+    90% { opacity: 0.25; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.75); backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 99px;
+    padding: 8px 18px; font-size: 0.82rem; font-weight: 500;
+    color: var(--purple); margin-bottom: 28px;
+    box-shadow: 0 4px 18px rgba(192,132,252,0.15);
+    animation: fadeInUp 0.7s ease both;
+  }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--lavender); display: inline-block; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(192,132,252,0.6)} 50%{box-shadow:0 0 0 6px rgba(192,132,252,0)} }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+    color: var(--text-dark); margin-bottom: 22px;
+    animation: fadeInUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--purple); }
+
+  .hero p {
+    font-size: clamp(1rem, 2.2vw, 1.18rem); color: var(--text-soft);
+    font-weight: 300; max-width: 580px; margin: 0 auto 40px;
+    line-height: 1.75;
+    animation: fadeInUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+    animation: fadeInUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--purple-deep), var(--rose));
+    color: #fff; padding: 16px 34px; border-radius: 99px;
+    font-weight: 500; font-size: 1.05rem; text-decoration: none;
+    box-shadow: 0 6px 30px rgba(124,58,237,0.4);
+    transition: var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(124,58,237,0.5); }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--glass-border); color: var(--purple-deep);
+    padding: 15px 32px; border-radius: 99px;
+    font-weight: 500; font-size: 1.05rem; text-decoration: none;
+    transition: var(--transition);
+  }
+  .btn-secondary:hover { background: #fff; transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+  /* Hero illustration area */
+  .hero-illustration {
+    margin-top: 60px; position: relative; z-index: 1;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+
+  .floating-cards {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  }
+  .float-card {
+    background: rgba(255,255,255,0.75); backdrop-filter: blur(16px);
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 20px;
+    padding: 16px 20px; display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 32px rgba(168,85,247,0.1);
+    font-size: 0.85rem; font-weight: 500; color: var(--text-mid);
+    white-space: nowrap;
+  }
+  .float-card:nth-child(1) { animation: floatA 5s ease-in-out infinite; }
+  .float-card:nth-child(2) { animation: floatA 5s 1.2s ease-in-out infinite; }
+  .float-card:nth-child(3) { animation: floatA 5s 2.4s ease-in-out infinite; }
+  @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .float-emoji { font-size: 1.4rem; }
+  .float-count { font-family:'Fraunces',serif; font-size:1.1rem; color:var(--purple); font-weight:700; }
+
+  /* ───────────── SECTION SHARED ───────────── */
+  section { padding: 100px 24px; position: relative; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--lavender); margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.2; letter-spacing: -0.025em;
+    color: var(--text-dark); margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--purple); }
+
+  .section-sub {
+    font-size: 1.05rem; color: var(--text-soft); font-weight: 300;
+    max-width: 540px; line-height: 1.7; margin-bottom: 60px;
+  }
+
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto 60px; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Intersection observer animation class */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ───────────── WHY JOIN ───────────── */
+  #why {
+    background: linear-gradient(180deg, #fdf6ff 0%, #f8eeff 100%);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(12px);
+    border: 1px solid rgba(192,132,252,0.18); border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--lavender), var(--pink));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(168,85,247,0.18); border-color: rgba(192,132,252,0.4); }
+  .why-card:hover::before { transform: scaleX(1); }
+
+  .why-icon {
+    font-size: 2.2rem; margin-bottom: 16px;
+    display: inline-block; animation: iconBob 3s ease-in-out infinite;
+  }
+  @keyframes iconBob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-4px) rotate(3deg)} }
+
+  .why-card h3 {
+    font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 10px; letter-spacing: -0.02em;
+  }
+  .why-card p { font-size: 0.95rem; color: var(--text-soft); line-height: 1.65; font-weight: 300; }
+
+  /* ───────────── HOW IT WORKS ───────────── */
+  #how { background: #fff; }
+
+  .how-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 32px; position: relative;
+  }
+
+  .how-step {
+    text-align: center; position: relative;
+  }
+
+  .step-connector {
+    position: absolute; top: 38px; left: 50%; right: -50%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lavender), var(--pink));
+    z-index: 0;
+  }
+  .how-step:last-child .step-connector { display: none; }
+
+  .step-bubble {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--lavender-pale), var(--pink-pale));
+    border: 2px solid rgba(192,132,252,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    position: relative; z-index: 1;
+    font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700;
+    color: var(--purple);
+    box-shadow: 0 8px 24px rgba(192,132,252,0.2);
+    transition: var(--transition);
+  }
+  .how-step:hover .step-bubble {
+    background: linear-gradient(135deg, var(--lavender), var(--pink));
+    color: #fff; transform: scale(1.12);
+    box-shadow: 0 12px 32px rgba(192,132,252,0.4);
+  }
+  .step-emoji { font-size: 1.8rem; }
+
+  .how-step h3 {
+    font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 8px; letter-spacing: -0.015em;
+  }
+  .how-step p { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-weight: 300; }
+
+  .how-step-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--lavender); margin-bottom: 4px;
+  }
+
+  /* Timeline connector for larger screens */
+  @media (min-width: 768px) {
+    .how-grid { position: relative; }
+    .how-grid::before {
+      content: '';
+      position: absolute; top: 38px; left: 12%; right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lavender), var(--pink), var(--lavender), transparent);
+      z-index: 0;
+    }
+  }
+
+  /* ───────────── VALUES ───────────── */
+  #values {
+    background: linear-gradient(135deg, #fdf6ff 0%, #fff0f9 50%, #f5eeff 100%);
+  }
+
+  .values-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+  }
+
+  .value-card {
+    background: rgba(255,255,255,0.75); backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(192,132,252,0.2); border-radius: 20px;
+    padding: 32px 20px; text-align: center;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    cursor: default;
+  }
+  .value-card:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 20px 40px rgba(168,85,247,0.2); border-color: var(--lavender); }
+
+  .value-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .vi-1 { background: linear-gradient(135deg, #fce7f3, #e9d5ff); }
+  .vi-2 { background: linear-gradient(135deg, #fef3c7, #fce7f3); }
+  .vi-3 { background: linear-gradient(135deg, #e9d5ff, #dbeafe); }
+  .vi-4 { background: linear-gradient(135deg, #d1fae5, #e9d5ff); }
+  .vi-5 { background: linear-gradient(135deg, #fee2e2, #fce7f3); }
+  .vi-6 { background: linear-gradient(135deg, #dbeafe, #e9d5ff); }
+
+  .value-card h3 {
+    font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 6px;
+  }
+  .value-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ───────────── TESTIMONIALS ───────────── */
+  #testimonials { background: #fff; }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: linear-gradient(135deg, rgba(245,240,255,0.8), rgba(255,240,249,0.8));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(192,132,252,0.2); border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--shadow-card); position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(168,85,247,0.15); }
+
+  .testi-quote {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Fraunces', serif; font-size: 5rem; line-height: 1;
+    color: var(--lavender); opacity: 0.35; pointer-events: none;
+    font-style: italic;
+  }
+
+  .testi-stars { font-size: 0.9rem; margin-bottom: 16px; }
+
+  .testi-card p {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.75;
+    font-style: italic; font-weight: 300; margin-bottom: 24px;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; border: 2px solid rgba(192,132,252,0.3);
+  }
+  .ta-1 { background: linear-gradient(135deg, #fce7f3, #e9d5ff); }
+  .ta-2 { background: linear-gradient(135deg, #e9d5ff, #dbeafe); }
+  .ta-3 { background: linear-gradient(135deg, #fef3c7, #fce7f3); }
+
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
+  .testi-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ───────────── SAFETY ───────────── */
+  #safety {
+    background: linear-gradient(135deg, var(--lavender-pale), var(--pink-pale));
+  }
+
+  .safety-inner {
+    max-width: 800px; margin: 0 auto; text-align: center;
+  }
+
+  .safety-icons { display: flex; justify-content: center; gap: 20px; margin-bottom: 36px; }
+  .safety-icon-wrap {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(192,132,252,0.3);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 28px rgba(192,132,252,0.15);
+    font-size: 2rem;
+    transition: var(--transition);
+  }
+  .safety-icon-wrap:hover { transform: scale(1.1) rotate(8deg); box-shadow: 0 14px 36px rgba(192,132,252,0.3); }
+
+  .safety-box {
+    background: rgba(255,255,255,0.75); backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(192,132,252,0.2); border-radius: var(--radius-xl);
+    padding: 48px 44px;
+    box-shadow: 0 8px 40px rgba(168,85,247,0.12);
+  }
+
+  .safety-box p {
+    font-size: 1.05rem; color: var(--text-soft); line-height: 1.8;
+    font-weight: 300; max-width: 580px; margin: 0 auto;
+  }
+
+  .safety-features {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; margin-top: 28px;
+  }
+  .safety-tag {
+    background: rgba(192,132,252,0.12); border: 1px solid rgba(192,132,252,0.25);
+    border-radius: 99px; padding: 7px 16px;
+    font-size: 0.82rem; font-weight: 500; color: var(--purple);
+  }
+
+  /* ───────────── FINAL CTA ───────────── */
+  #cta {
+    background: linear-gradient(135deg, var(--purple-deep) 0%, #9333ea 40%, var(--rose) 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .cta-blob-1 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,0.06); top: -150px; left: -100px; }
+  .cta-blob-2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.06); bottom: -100px; right: -80px; }
+
+  #cta h2 {
+    font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700; color: #fff; letter-spacing: -0.03em;
+    line-height: 1.2; margin-bottom: 18px;
+  }
+  #cta p { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 40px; font-weight: 300; }
+
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--purple-deep);
+    padding: 18px 40px; border-radius: 99px;
+    font-weight: 600; font-size: 1.08rem; text-decoration: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .btn-white:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 48px rgba(0,0,0,0.28); }
+
+  /* ───────────── FOOTER ───────────── */
+  footer {
+    background: var(--text-dark); padding: 52px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700;
+    color: var(--lavender); letter-spacing: -0.02em; margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .footer-pills {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .footer-pill {
+    background: rgba(192,132,252,0.12); border: 1px solid rgba(192,132,252,0.2);
+    border-radius: 99px; padding: 7px 18px;
+    font-size: 0.82rem; font-weight: 500; color: var(--lavender);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .footer-copy { font-size: 0.82rem; color: #4a2c6e; }
+
+  /* ───────────── SVG DIVIDERS ───────────── */
+  .wave-divider { line-height: 0; overflow: hidden; }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ───────────── RESPONSIVE ───────────── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .float-card:nth-child(3) { display: none; }
+    .how-grid::before { display: none; }
+    .safety-box { padding: 32px 24px; }
+    section { padding: 70px 20px; }
+    .hero { padding: 90px 20px 60px; }
+  }
+  @media (max-width: 480px) {
+    .floating-cards { gap: 10px; }
+    .float-card { padding: 12px 14px; font-size: 0.8rem; }
+    .float-emoji { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🌸</div>
+    Find Your Circle
+  </a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWN91PpJXZc4e7HSFfjii4P0pWG1V2ygbN7qMDk5Utd_SxqA/viewform?usp=header" target="_blank" rel="noopener" class="nav-cta">
+    Join Community ✨
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> A safe space for genuine connections</div>
+    <h1>Meaningful <em>Connections</em><br>Start Here</h1>
+    <p>Meet like-minded people, join social groups, explore new experiences, and create genuine friendships in a safe and welcoming community.</p>
+    <div class="hero-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWN91PpJXZc4e7HSFfjii4P0pWG1V2ygbN7qMDk5Utd_SxqA/viewform?usp=header" target="_blank" rel="noopener" class="btn-primary">
+        Join the Community
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#why" class="btn-secondary">Learn More ↓</a>
+    </div>
+    <div class="hero-illustration">
+      <div class="floating-cards">
+        <div class="float-card"><span class="float-emoji">👭</span><div><div class="float-count">2,400+</div>Members</div></div>
+        <div class="float-card"><span class="float-emoji">🌟</span><div><div class="float-count">180+</div>Activities</div></div>
+        <div class="float-card"><span class="float-emoji">🤝</span><div><div class="float-count">100%</div>Safe Space</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C360 60 1080 60 1440 0 L1440 60 L0 60 Z" fill="#f8eeff"/>
+  </svg>
+</div>
+
+<!-- WHY JOIN -->
+<section id="why">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <div class="section-label">Why Join Us</div>
+      <h2 class="section-title">Everything you need to <em>thrive</em></h2>
+      <p class="section-sub">More than a social platform — a community designed around you.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">✨</div>
+        <h3>Make Genuine Friends</h3>
+        <p>Meet people who share your interests and values — real connections, not just followers.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🌍</div>
+        <h3>Explore New Places</h3>
+        <p>Join outings, events, and experiences that take you somewhere new — together.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">💬</div>
+        <h3>Meaningful Conversations</h3>
+        <p>Connect beyond social media. Go deep with people who truly listen and engage.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🎯</div>
+        <h3>Shared Activities</h3>
+        <p>Participate in hobbies, group events, and adventures with people on your wavelength.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🤝</div>
+        <h3>Supportive Community</h3>
+        <p>Feel welcomed, included, and valued from the very first day you join.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">🔒</div>
+        <h3>Safe Environment</h3>
+        <p>Respectful interactions, community standards, and a culture of care and kindness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#f8eeff">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 60 C360 0 1080 0 1440 60 L1440 0 L0 0 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">Getting started is <em>simple</em></h2>
+      <p class="section-sub">Four easy steps to your first genuine connection.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step reveal reveal-delay-1">
+        <div class="step-bubble"><span class="step-emoji">📋</span></div>
+        <div class="how-step-label">Step 1</div>
+        <h3>Fill the Form</h3>
+        <p>Fill out a short, friendly form. It takes less than 3 minutes.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-2">
+        <div class="step-bubble"><span class="step-emoji">💛</span></div>
+        <div class="how-step-label">Step 2</div>
+        <h3>Share Interests</h3>
+        <p>Tell us about what you love — hobbies, activities, what you're looking for.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-3">
+        <div class="step-bubble"><span class="step-emoji">🎯</span></div>
+        <div class="how-step-label">Step 3</div>
+        <h3>Get Matched</h3>
+        <p>We match you with suitable groups, activities, and people near you.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-4">
+        <div class="step-bubble"><span class="step-emoji">🌟</span></div>
+        <div class="how-step-label">Step 4</div>
+        <h3>Build Connections</h3>
+        <p>Start meeting people, attending events, and building friendships that last.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#fff">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C360 60 1080 60 1440 0 L1440 60 L0 60 Z" fill="#fdf6ff"/>
+  </svg>
+</div>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <div class="section-label">Our Foundation</div>
+      <h2 class="section-title">Values we <em>live by</em></h2>
+      <p class="section-sub">Every interaction in our community is shaped by these shared principles.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon vi-1">🌹</div>
+        <h3>Respect</h3>
+        <p>Every person deserves to be treated with dignity and care</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon vi-2">💛</div>
+        <h3>Kindness</h3>
+        <p>Small acts of warmth create big moments of belonging</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-icon vi-3">🌙</div>
+        <h3>Authenticity</h3>
+        <p>Be yourself — that's exactly who we want to meet</p>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-icon vi-4">🌿</div>
+        <h3>Inclusiveness</h3>
+        <p>Everyone belongs here, no matter your background</p>
+      </div>
+      <div class="value-card reveal reveal-delay-5">
+        <div class="value-icon vi-5">🔐</div>
+        <h3>Safety</h3>
+        <p>A space where you can relax, share, and feel secure</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon vi-6">🌱</div>
+        <h3>Growth</h3>
+        <p>Together we discover new things about ourselves and the world</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#fdf6ff">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 60 C360 0 1080 0 1440 60 L1440 0 L0 0 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <div class="section-label">Stories</div>
+      <h2 class="section-title">Friendships <em>already blooming</em></h2>
+      <p class="section-sub">Hear from members who found their circle.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p>Joining helped me meet amazing people and discover new experiences I never would have tried alone. This community changed my social life.</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-1">🌸</div>
+          <div>
+            <div class="testi-name">Priya S.</div>
+            <div class="testi-meta">Member since 2024 · Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p>I finally found a group where I felt comfortable being myself — no judgment, just genuine warmth and people who actually care.</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-2">🌷</div>
+          <div>
+            <div class="testi-name">Ananya R.</div>
+            <div class="testi-meta">Member since 2024 · Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p>The community made it incredibly easy to connect with genuine people. I've made real friendships I know will last for years.</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-3">🌼</div>
+          <div>
+            <div class="testi-name">Meera K.</div>
+            <div class="testi-meta">Member since 2023 · Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#fff">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0 C360 60 1080 60 1440 0 L1440 60 L0 60 Z" fill="#f5f0ff"/>
+  </svg>
+</div>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="section-inner">
+    <div class="safety-inner reveal">
+      <div class="section-label">Trust & Privacy</div>
+      <h2 class="section-title" style="margin-bottom:24px">Your <em>Privacy</em> Matters</h2>
+      <div class="safety-icons">
+        <div class="safety-icon-wrap">🔒</div>
+        <div class="safety-icon-wrap">🛡️</div>
+        <div class="safety-icon-wrap">💎</div>
+      </div>
+      <div class="safety-box">
+        <p>We value your trust and are committed to protecting your information. Details shared through our form are handled securely and used only for community-related communication. Your information is <strong>never sold or shared</strong> with third parties.</p>
+        <div class="safety-features">
+          <span class="safety-tag">🔒 Secure Forms</span>
+          <span class="safety-tag">🙅 Never Sold</span>
+          <span class="safety-tag">✅ Community-Only Use</span>
+          <span class="safety-tag">💜 Your Trust First</span>
+          <span class="safety-tag">🛡️ Zero Spam Policy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#f5f0ff">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 60 C360 0 1080 0 1440 60 L1440 0 L0 0 Z" fill="#7c3aed"/>
+  </svg>
+</div>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="cta-blob-1"></div>
+  <div class="cta-blob-2"></div>
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <div class="reveal text-center">
+      <div class="section-label" style="color:rgba(255,255,255,0.6)">Ready?</div>
+      <h2>Your Next Friendship<br>Could Start Today</h2>
+      <p>It begins with one small step — a form, a hello, a community waiting for you.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWN91PpJXZc4e7HSFfjii4P0pWG1V2ygbN7qMDk5Utd_SxqA/viewform?usp=header" target="_blank" rel="noopener" class="btn-white">
+        🌸 Join the Community
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Find Your Circle 🌸</div>
+  <div class="footer-pills">
+    <span class="footer-pill">🔒 Privacy First</span>
+    <span class="footer-pill">💜 Community Driven</span>
+    <span class="footer-pill">✨ Meaningful Connections</span>
+    <span class="footer-pill">🌍 Open to Everyone</span>
+  </div>
+  <p class="footer-copy">© 2026 Find Your Circle. Made with love for genuine human connection.</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Particle generator
+  const particlesEl = document.getElementById('particles');
+  const particleColors = ['#c084fc','#f9a8d4','#a855f7','#e9d5ff','#fb7185'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 3;
+    const left = Math.random() * 100;
+    const duration = Math.random() * 12 + 8;
+    const delay = Math.random() * 14;
+    const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+    p.style.cssText = `width:${size}px;height:${size}px;left:${left}%;background:${color};animation-duration:${duration}s;animation-delay:-${delay}s;`;
+    particlesEl.appendChild(p);
+  }
+
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
